@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-02-16T13:06:06.751895",
+  "success_rate": 100.0,
+  "checks": {
+    "grid_structure": true,
+    "day_cells": true,
+    "day_numbers": true,
+    "no_errors": true
+  },
+  "details": {
+    "dayCount": 35,
+    "dayTexts": [
+      {
+        "classes": "calendar-day other-month",
+        "text": "26"
+      },
+      {
+        "classes": "calendar-day other-month",
+        "text": "27"
+      },
+      {
+        "classes": "calendar-day other-month",
+        "text": "28"
+      },
+      {
+        "classes": "calendar-day other-month",
+        "text": "29"
+      },
+      {
+        "classes": "calendar-day other-month",
+        "text": "30"
+      },
+      {
+        "classes": "calendar-day other-month",
+        "text": "31"
+      },
+      {
+        "classes": "calendar-day",
+        "text": "1"
+      },
+      {
+        "classes": "calendar-day",
+        "text": "2"
+      },
+      {
+        "classes": "calendar-day",
+        "text": "3"
+      },
+      {
+        "classes": "calendar-day",
+        "text": "4"
+      }
+    ],
+    "gridChildren": 42,
+    "gridExists": true,
+    "hasNumbers": true,
+    "headerCount": 7,
+    "totalDays": 42
+  },
+  "critical_errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "appId": "com.habittracker.app",
+  "appName": "Habit Tracker",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHealth": {
+      "comment": "Apple Health / Health Connect – Berechtigungen werden zur Laufzeit angefordert."
+    }
+  }
+}

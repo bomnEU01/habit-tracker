@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Test - Habit Tracker</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        .button-group {
+            margin: 20px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .log {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .log .error {
+            color: #f48771;
+        }
+        .log .warn {
+            color: #dcdcaa;
+        }
+        .log .success {
+            color: #4ec9b0;
+        }
+        .log .info {
+            color: #9cdcfe;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Habit Tracker Kalender Test</h1>
+    
+    <div class="test-section">
+        <h2>Schritt 1: App laden</h2>
+        <div class="button-group">
+            <button id="loadAppBtn" onclick="loadApp()">App im Frame laden</button>
+        </div>
+        <iframe id="appFrame" src="" style="display:none;"></iframe>
+    </div>
+
+    <div class="test-section">
+        <h2>Schritt 2: Zum Kalender navigieren</h2>
+        <div class="button-group">
+            <button id="goToCalendarBtn" onclick="goToCalendar()" disabled>Zum Kalender Tab</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Schritt 3: Debug-Skript ausführen</h2>
+        <div class="button-group">
+            <button id="runDebugBtn" onclick="runDebug()" disabled>Debug ausführen</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Statistiken</h2>
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-label">Calendar Grid</div>
+                <div class="stat-value" id="statGrid">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Grid Children</div>
+                <div class="stat-value" id="statChildren">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Calendar Days</div>
+                <div class="stat-value" id="statDays">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Current View</div>
+                <div class="stat-value" id="statView">-</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Console Logs</h2>
+        <div class="log" id="console"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Debug Output</h2>
+        <div class="log" id="debugOutput"></div>
+    </div>
+
+    <script>
+        let appLoaded = false;
+        const consoleLog = document.getElementById('console');
+        const debugOutput = document.getElementById('debugOutput');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const span = document.createElement('span');
+            span.className = type;
+            span.textContent = `[${timestamp}] ${message}\n`;
+            consoleLog.appendChild(span);
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        }
+
+        function debugLog(message, type = 'info') {
+            const span = document.createElement('span');
+            span.className = type;
+            span.textContent = message + '\n';
+            debugOutput.appendChild(span);
+            debugOutput.scrollTop = debugOutput.scrollHeight;
+        }
+
+        function loadApp() {
+            log('Lade Habit Tracker App...', 'info');
+            const iframe = document.getElementById('appFrame');
+            iframe.style.display = 'block';
+            iframe.src = 'index.html';
+            
+            iframe.onload = () => {
+                appLoaded = true;
+                log('✅ App geladen!', 'success');
+                document.getElementById('goToCalendarBtn').disabled = false;
+                
+                // Sammle Console-Logs vom iframe
+                try {
+                    const iframeWindow = iframe.contentWindow;
+                    const originalConsoleLog = iframeWindow.console.log;
+                    const originalConsoleError = iframeWindow.console.error;
+                    const originalConsoleWarn = iframeWindow.console.warn;
+                    
+                    iframeWindow.console.log = function(...args) {
+                        log('[App] ' + args.join(' '), 'info');
+                        originalConsoleLog.apply(iframeWindow.console, args);
+                    };
+                    
+                    iframeWindow.console.error = function(...args) {
+                        log('[App Error] ' + args.join(' '), 'error');
+                        originalConsoleError.apply(iframeWindow.console, args);
+                    };
+                    
+                    iframeWindow.console.warn = function(...args) {
+                        log('[App Warn] ' + args.join(' '), 'warn');
+                        originalConsoleWarn.apply(iframeWindow.console, args);
+                    };
+                } catch (e) {
+                    log('⚠️  Kann Console-Logs nicht abfangen: ' + e.message, 'warn');
+                }
+            };
+            
+            iframe.onerror = (e) => {
+                log('❌ Fehler beim Laden der App: ' + e, 'error');
+            };
+        }
+
+        function goToCalendar() {
+            if (!appLoaded) {
+                log('❌ App ist noch nicht geladen!', 'error');
+                return;
+            }
+            
+            log('Navigiere zum Kalender...', 'info');
+            const iframe = document.getElementById('appFrame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            const calendarBtn = iframeDoc.querySelector('[data-view="calendar"]');
+            
+            if (calendarBtn) {
+                calendarBtn.click();
+                log('✅ Kalender Tab angeklickt', 'success');
+                
+                setTimeout(() => {
+                    const view = iframe.contentWindow.app?.currentView;
+                    log(`Current View: ${view}`, 'info');
+                    document.getElementById('runDebugBtn').disabled = false;
+                }, 500);
+            } else {
+                log('❌ Kalender Button nicht gefunden!', 'error');
+            }
+        }
+
+        function runDebug() {
+            if (!appLoaded) {
+                log('❌ App ist noch nicht geladen!', 'error');
+                return;
+            }
+            
+            log('Führe Debug-Skript aus...', 'info');
+            debugLog('=== KALENDER DEBUG START ===', 'success');
+            
+            const iframe = document.getElementById('appFrame');
+            const iframeWindow = iframe.contentWindow;
+            const iframeDoc = iframe.contentDocument || iframeWindow.document;
+            
+            try {
+                // 1. Prüfe Calendar Grid
+                const grid = iframeDoc.getElementById('calendar-grid');
+                debugLog('1. Calendar Grid gefunden: ' + (grid !== null), grid ? 'success' : 'error');
+                
+                if (grid) {
+                    debugLog('   - Grid Klassen: ' + grid.className, 'info');
+                    debugLog('   - Anzahl Kinder: ' + grid.children.length, 'info');
+                    debugLog('   - Grid HTML (erste 500 Zeichen):', 'info');
+                    debugLog('     ' + grid.innerHTML.substring(0, 500), 'info');
+                    
+                    document.getElementById('statGrid').textContent = '✓ Ja';
+                    document.getElementById('statChildren').textContent = grid.children.length;
+                }
+                
+                // 2. Prüfe calendar-day Elemente
+                const allDays = iframeDoc.querySelectorAll('.calendar-day');
+                debugLog('\n2. Anzahl calendar-day Elemente: ' + allDays.length, allDays.length > 0 ? 'success' : 'error');
+                document.getElementById('statDays').textContent = allDays.length;
+                
+                if (allDays.length > 0) {
+                    const firstDay = allDays[0];
+                    debugLog('   - Erstes Element textContent: "' + firstDay.textContent + '"', 'info');
+                    debugLog('   - Erstes Element HTML: ' + firstDay.outerHTML, 'info');
+                    
+                    const styles = iframeWindow.getComputedStyle(firstDay);
+                    debugLog('   - Erstes Element Styles:', 'info');
+                    debugLog('     * display: ' + styles.display, 'info');
+                    debugLog('     * color: ' + styles.color, 'info');
+                    debugLog('     * font-size: ' + styles.fontSize, 'info');
+                    debugLog('     * background: ' + styles.background, 'info');
+                    debugLog('     * visibility: ' + styles.visibility, 'info');
+                    debugLog('     * opacity: ' + styles.opacity, 'info');
+                }
+                
+                // 3. Prüfe App-Objekt
+                const app = iframeWindow.app;
+                debugLog('\n3. App-Objekt existiert: ' + (typeof app !== 'undefined'), typeof app !== 'undefined' ? 'success' : 'error');
+                
+                if (typeof app !== 'undefined') {
+                    debugLog('   - Current View: ' + app.currentView, 'info');
+                    debugLog('   - Current Month: ' + app.currentMonth, 'info');
+                    document.getElementById('statView').textContent = app.currentView;
+                }
+                
+                // 4. Prüfe Storage
+                const storage = iframeWindow.storage;
+                debugLog('\n4. Storage existiert: ' + (typeof storage !== 'undefined'), typeof storage !== 'undefined' ? 'success' : 'error');
+                
+                if (typeof storage !== 'undefined') {
+                    debugLog('   - Storage DB: ' + (storage.db ? 'Ja' : 'Nein'), 'info');
+                }
+                
+                // 5. Teste manuelles Rendering
+                debugLog('\n5. Teste manuelles Kalender-Rendering...', 'info');
+                if (typeof app !== 'undefined' && app.renderCalendarView) {
+                    app.renderCalendarView().then(() => {
+                        debugLog('   - ✅ Render abgeschlossen', 'success');
+                        const newGrid = iframeDoc.getElementById('calendar-grid');
+                        if (newGrid) {
+                            debugLog('   - Neue Anzahl Kinder: ' + newGrid.children.length, 'info');
+                            document.getElementById('statChildren').textContent = newGrid.children.length;
+                            
+                            const newDays = iframeDoc.querySelectorAll('.calendar-day');
+                            debugLog('   - Neue Anzahl calendar-day Elemente: ' + newDays.length, 'info');
+                            document.getElementById('statDays').textContent = newDays.length;
+                        }
+                    }).catch(err => {
+                        debugLog('   - ❌ Render Fehler: ' + err, 'error');
+                    });
+                }
+                
+                debugLog('\n=== KALENDER DEBUG ENDE ===', 'success');
+                log('✅ Debug abgeschlossen', 'success');
+                
+            } catch (error) {
+                debugLog('❌ Fehler: ' + error.message, 'error');
+                debugLog('Stack: ' + error.stack, 'error');
+                log('❌ Fehler beim Debug: ' + error.message, 'error');
+            }
+        }
+
+        // Auto-load beim Start
+        log('Test-Seite geladen. Klicke auf "App im Frame laden" um zu starten.', 'info');
+    </script>
+</body>
+</html>

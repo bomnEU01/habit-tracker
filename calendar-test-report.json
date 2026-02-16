@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-02-16T13:02:28.302671",
+  "info": {
+    "appExists": true,
+    "appView": "calendar",
+    "calViewClasses": "view active",
+    "daysCount": 7,
+    "firstDayClasses": "calendar-day header",
+    "firstDayText": "Mo",
+    "gridChildren": 7,
+    "gridClasses": "calendar-grid",
+    "gridExists": true
+  },
+  "console_logs": [
+    {
+      "level": "SEVERE",
+      "message": "file:///Users/danielknoll/Desktop/Cursor/habit-tracker/storage.js 83:34 Uncaught (in promise) DataError: Failed to execute 'getAll' on 'IDBIndex': The parameter is not a valid key."
+    },
+    {
+      "level": "SEVERE",
+      "message": "console-api 57:16 \"   - Render Fehler:\" DataError: Failed to execute 'getAll' on 'IDBIndex': The parameter is not a valid key.\n    at file:///Users/danielknoll/Desktop/Cursor/habit-tracker/storage.js:84:35\n    at new Promise (<anonymous>)\n    at StorageManager.getActiveHabits (file:///Users/danielknoll/Desktop/Cursor/habit-tracker/storage.js:80:16)\n    at HabitTrackerApp.renderCalendarView (file:///Users/danielknoll/Desktop/Cursor/habit-tracker/app.js:359:38)\n    at eval (eval at executeScript (:416:16), <anonymous>:51:9)\n    at executeScript (<anonymous>:418:30)\n    at <anonymous>:423:24\n    at callFunction (<anonymous>:386:22)\n    at <anonymous>:400:23\n    at <anonymous>:401:3"
+    }
+  ]
+}

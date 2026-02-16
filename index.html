@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Habit Tracker">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#4CAF50">
+    
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div id="app">
+        <!-- Header -->
+        <header id="app-header">
+            <h1 id="header-title">Heute</h1>
+            <button id="add-habit-btn" class="icon-btn" aria-label="Aktivität hinzufügen">+</button>
+        </header>
+
+        <!-- Content Views -->
+        <main id="app-content">
+            <!-- Today View -->
+            <div id="today-view" class="view active">
+                <div id="today-date" class="date-display"></div>
+                <div id="today-progress" class="progress-container">
+                    <div class="progress-bar">
+                        <div id="today-progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="today-progress-text" class="progress-text">0/0 erledigt</span>
+                </div>
+                <div id="habits-list" class="habits-container">
+                    <!-- Habits will be dynamically inserted here -->
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <p>🎯</p>
+                    <h3>Noch keine Aktivitäten</h3>
+                    <p>Tippe auf + um deine erste Aktivität hinzuzufügen</p>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendar-view" class="view">
+                <div class="calendar-header">
+                    <button id="prev-month" class="month-nav-btn">&lt;</button>
+                    <h2 id="calendar-month"></h2>
+                    <button id="next-month" class="month-nav-btn">&gt;</button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Calendar will be dynamically generated -->
+                </div>
+                <div id="calendar-legend" class="calendar-legend">
+                    <div class="legend-item">
+                        <span class="legend-color complete"></span>
+                        <span>Alles erledigt</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color partial"></span>
+                        <span>Teilweise</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color none"></span>
+                        <span>Nichts erledigt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats View -->
+            <div id="stats-view" class="view">
+                <div class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-habits">0</div>
+                        <div class="stat-label">Aktivitäten</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="completion-rate">0%</div>
+                        <div class="stat-label">Diese Woche</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="longest-streak">0</div>
+                        <div class="stat-label">Längster Streak</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Wöchentliche Übersicht</h3>
+                    <canvas id="weekly-chart"></canvas>
+                </div>
+
+                <div class="chart-container weekly-summary-card">
+                    <h3>Wöchentliche Zusammenfassung</h3>
+                    <p id="weekly-summary-text" class="weekly-summary-text">Lade …</p>
+                    <button type="button" id="share-weekly-btn" class="primary-btn share-btn" aria-label="Zusammenfassung teilen">
+                        <span class="share-btn-icon">↗</span> Teilen
+                    </button>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Aktivitäten Details</h3>
+                    <div id="habits-stats" class="habits-stats-list">
+                        <!-- Stats per habit will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view">
+                <h2>Einstellungen</h2>
+                
+                <div class="settings-section">
+                    <h3>Erinnerungen</h3>
+                    <div class="setting-item">
+                        <label for="reminder-toggle">Tägliche Erinnerung</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="reminder-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item" id="reminder-time-container">
+                        <label for="reminder-time">Uhrzeit</label>
+                        <input type="time" id="reminder-time" value="20:00">
+                    </div>
+                </div>
+
+                <div class="settings-section" id="apple-health-section">
+                    <h3>Apple Health</h3>
+                    <p class="settings-description">Erledigte Aktivitäten mit Dauer werden als „Aktive Energie“ in Apple Health übernommen (nur in der iOS-App).</p>
+                    <div class="setting-item">
+                        <label for="health-sync-toggle">An Apple Health senden</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="health-sync-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button type="button" id="health-permission-btn" class="secondary-btn">Berechtigung in Apple Health erteilen</button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Design</h3>
+                    <div class="setting-item">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="auto">Automatisch</option>
+                            <option value="light">Hell</option>
+                            <option value="dark">Dunkel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Daten</h3>
+                    <button id="export-data-btn" class="secondary-btn">Daten exportieren</button>
+                    <button id="import-data-btn" class="secondary-btn">Daten importieren</button>
+                    <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                </div>
+
+                <div class="settings-section">
+                    <h3>Aktivitäten verwalten</h3>
+                    <div id="manage-habits-list" class="manage-habits-list">
+                        <!-- Habits management list will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="app-info">
+                    <p>Habit Tracker v1.0</p>
+                    <p>Alle Daten werden lokal auf deinem Gerät gespeichert.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-btn active" data-view="today">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Heute</span>
+            </button>
+            <button class="nav-btn" data-view="calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Kalender</span>
+            </button>
+            <button class="nav-btn" data-view="stats">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Statistik</span>
+            </button>
+            <button class="nav-btn" data-view="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Einstellungen</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal for Adding/Editing Habits -->
+    <div id="habit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="habit-modal-title">Neue Aktivität</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="habit-name">Name</label>
+                    <input type="text" id="habit-name" placeholder="z.B. Meditieren" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-category">Kategorie</label>
+                    <select id="habit-category">
+                        <option value="Wellness">Wellness</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Lesen">Lesen</option>
+                        <option value="Kreativität">Kreativität</option>
+                        <option value="Lernen">Lernen</option>
+                        <option value="Soziales">Soziales</option>
+                        <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Icon</label>
+                    <div class="icon-picker" id="icon-picker">
+                        <button type="button" class="icon-option" data-icon="🧘">🧘</button>
+                        <button type="button" class="icon-option" data-icon="🏃">🏃</button>
+                        <button type="button" class="icon-option" data-icon="📚">📚</button>
+                        <button type="button" class="icon-option" data-icon="🎨">🎨</button>
+                        <button type="button" class="icon-option" data-icon="💪">💪</button>
+                        <button type="button" class="icon-option" data-icon="🎯">🎯</button>
+                        <button type="button" class="icon-option" data-icon="✍️">✍️</button>
+                        <button type="button" class="icon-option" data-icon="🎵">🎵</button>
+                        <button type="button" class="icon-option" data-icon="🌱">🌱</button>
+                        <button type="button" class="icon-option" data-icon="💧">💧</button>
+                        <button type="button" class="icon-option" data-icon="🍎">🍎</button>
+                        <button type="button" class="icon-option" data-icon="😴">😴</button>
+                    </div>
+                    <input type="hidden" id="habit-icon" value="🎯">
+                </div>
+                <div class="form-group">
+                    <label>Farbe</label>
+                    <div class="color-picker" id="color-picker">
+                        <button type="button" class="color-option" data-color="#4CAF50" style="background: #4CAF50;"></button>
+                        <button type="button" class="color-option" data-color="#2196F3" style="background: #2196F3;"></button>
+                        <button type="button" class="color-option" data-color="#FF9800" style="background: #FF9800;"></button>
+                        <button type="button" class="color-option" data-color="#E91E63" style="background: #E91E63;"></button>
+                        <button type="button" class="color-option" data-color="#9C27B0" style="background: #9C27B0;"></button>
+                        <button type="button" class="color-option" data-color="#F44336" style="background: #F44336;"></button>
+                        <button type="button" class="color-option" data-color="#00BCD4" style="background: #00BCD4;"></button>
+                        <button type="button" class="color-option" data-color="#FFEB3B" style="background: #FFEB3B;"></button>
+                    </div>
+                    <input type="hidden" id="habit-color" value="#4CAF50">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-habit-btn" class="secondary-btn">Abbrechen</button>
+                <button id="save-habit-btn" class="primary-btn">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Duration Input -->
+    <div id="duration-modal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Dauer eingeben</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="duration-input">Minuten</label>
+                    <input type="number" id="duration-input" placeholder="30" min="1">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-duration-btn" class="secondary-btn">Abbrechen</button>
+                <button id="save-duration-btn" class="primary-btn">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Notes Input -->
+    <div id="notes-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Notiz hinzufügen</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="notes-input">Notiz</label>
+                    <textarea id="notes-input" placeholder="Wie war es heute?" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-notes-btn" class="secondary-btn">Abbrechen</button>
+                <button id="save-notes-btn" class="primary-btn">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Day Details -->
+    <div id="day-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="day-details-date"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="day-details-progress" class="progress-container">
+                    <div class="progress-bar">
+                        <div id="day-details-progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="day-details-progress-text" class="progress-text">0/0 erledigt</span>
+                </div>
+                <div id="day-details-list" class="day-details-list">
+                    <!-- Activities will be dynamically inserted here -->
+                </div>
+                <div id="day-details-empty" class="day-details-empty hidden">
+                    <p>Keine Aktivitäten für diesen Tag</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="storage.js"></script>
+    <script src="notifications.js"></script>
+    <script src="icons.js"></script>
+    <script src="health-bridge.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

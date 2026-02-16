@@ -1,0 +1,258 @@
+╔══════════════════════════════════════════════════════════════╗
+║         🎯 HABIT TRACKER - TEST CHECKLISTE                   ║
+║         Nutze diese Liste zum systematischen Testen          ║
+╚══════════════════════════════════════════════════════════════╝
+
+📁 SCHRITT 1: DATEIEN PRÜFEN
+═══════════════════════════════════════════════════════════════
+☐ index.html existiert
+☐ styles.css existiert
+☐ app.js existiert
+☐ storage.js existiert
+☐ notifications.js existiert
+☐ charts.js existiert
+☐ service-worker.js existiert
+☐ manifest.json existiert
+☐ generate-icons.py existiert (optional)
+
+📝 STATUS: ___/9 Dateien gefunden
+
+
+🌐 SCHRITT 2: BROWSER-CONSOLE CHECK
+═══════════════════════════════════════════════════════════════
+1. Öffne die App im Browser
+2. Drücke F12 (oder Rechtsklick → "Untersuchen")
+3. Gehe zum "Console" Tab
+
+☐ Keine roten Fehler sichtbar
+☐ "Habit Tracker App initialized successfully" erscheint
+☐ "Service Worker registered" erscheint (optional)
+☐ Maximal gelbe Warnungen (sind OK)
+
+📝 STATUS: Fehler gefunden? JA ☐ / NEIN ☐
+
+
+🎨 SCHRITT 3: DESIGN & LAYOUT TEST
+═══════════════════════════════════════════════════════════════
+☐ Header zeigt "Heute" an
+☐ Plus-Button (+) ist oben rechts sichtbar
+☐ Bottom Navigation zeigt 4 Tabs (📋 📅 📊 ⚙️)
+☐ Alles ist lesbar (keine Text-Überlappungen)
+☐ Scrolling funktioniert
+☐ Buttons sind groß genug (touch-friendly)
+
+📝 STATUS: ___/6 Design-Checks OK
+
+
+📱 SCHRITT 4: MOBILE-ANSICHT TEST
+═══════════════════════════════════════════════════════════════
+1. In Chrome: F12 → Klick auf 📱 Symbol
+2. Wähle "iPhone 12 Pro" oder ähnlich
+
+☐ Layout passt auf Bildschirm
+☐ Keine horizontale Scrollbar
+☐ Buttons sind anklickbar
+☐ Text ist lesbar (nicht zu klein)
+☐ Bottom Navigation bleibt unten
+
+📝 STATUS: Mobile-freundlich? JA ☐ / NEIN ☐
+
+
+✅ SCHRITT 5: FUNKTIONSTEST - AKTIVITÄTEN
+═══════════════════════════════════════════════════════════════
+☐ Klick auf + öffnet Modal
+☐ Kann Name eingeben
+☐ Kann Kategorie wählen
+☐ Kann Icon wählen (Emoji-Buttons)
+☐ Kann Farbe wählen
+☐ "Speichern" erstellt Aktivität
+☐ "Abbrechen" schließt Modal ohne Speichern
+☐ Aktivität erscheint in der Liste
+
+📝 STATUS: ___/8 Funktionen OK
+
+
+✅ SCHRITT 6: FUNKTIONSTEST - TRACKING
+═══════════════════════════════════════════════════════════════
+☐ Checkbox abhaken funktioniert
+☐ Checkbox wird grün mit ✓
+☐ Fortschrittsbalken aktualisiert sich
+☐ "0/0 erledigt" → "1/1 erledigt" (bei 1 Habit)
+☐ Streak-Anzeige zeigt "🔥 1 Tage" (nach Abhaken)
+☐ "+ Zeit" öffnet Modal
+☐ Zeit eingeben funktioniert (z.B. 30 Min)
+☐ Zeit wird gespeichert und angezeigt
+☐ "+ Notiz" öffnet Modal
+☐ Notiz eingeben funktioniert
+☐ Notiz wird gespeichert
+
+📝 STATUS: ___/11 Tracking-Features OK
+
+
+📅 SCHRITT 7: FUNKTIONSTEST - KALENDER
+═══════════════════════════════════════════════════════════════
+☐ Wechsel zu "Kalender" Tab funktioniert
+☐ Kalender zeigt aktuellen Monat
+☐ Heute ist markiert (farbiger Rand)
+☐ Heutiger Tag zeigt grüne Farbe (wenn Habit erledigt)
+☐ Klick auf "< " zeigt vorherigen Monat
+☐ Klick auf " >" zeigt nächsten Monat
+☐ Legende zeigt Farb-Bedeutung
+☐ Klick auf Tag zeigt Details (Alert)
+
+📝 STATUS: ___/8 Kalender-Features OK
+
+
+📊 SCHRITT 8: FUNKTIONSTEST - STATISTIKEN
+═══════════════════════════════════════════════════════════════
+☐ Wechsel zu "Statistik" Tab funktioniert
+☐ Anzahl Aktivitäten wird angezeigt
+☐ Completion Rate wird angezeigt (in %)
+☐ Längster Streak wird angezeigt
+☐ Balkendiagramm wird geladen
+☐ Diagramm zeigt letzte 7 Tage
+☐ Aktivitäten-Details werden aufgelistet
+☐ Jede Aktivität hat Icon und Fortschrittsbalken
+
+📝 STATUS: ___/8 Statistik-Features OK
+
+
+⚙️ SCHRITT 9: FUNKTIONSTEST - EINSTELLUNGEN
+═══════════════════════════════════════════════════════════════
+☐ Wechsel zu "Einstellungen" Tab funktioniert
+☐ Toggle für "Tägliche Erinnerung" funktioniert
+☐ Zeit-Picker für Erinnerung funktioniert
+☐ Theme-Wechsel funktioniert (Hell/Dunkel/Auto)
+☐ "Daten exportieren" lädt JSON-Datei herunter
+☐ "Daten importieren" öffnet Datei-Dialog
+☐ Aktivitäten-Liste wird angezeigt
+☐ "Bearbeiten" öffnet Habit-Modal
+☐ "Löschen" löscht nach Bestätigung
+☐ App-Info wird angezeigt (v1.0)
+
+📝 STATUS: ___/10 Einstellungen OK
+
+
+💾 SCHRITT 10: DATENPERSISTENZ TEST
+═══════════════════════════════════════════════════════════════
+1. Erstelle 2-3 Aktivitäten
+2. Checke sie ab
+3. Schließe Browser-Tab
+4. Öffne App wieder
+
+☐ Aktivitäten sind noch da
+☐ Checkboxen sind noch gecheckt
+☐ Zeit/Notizen sind noch da
+☐ Kalender zeigt noch Daten
+☐ Statistiken sind aktuell
+
+📝 STATUS: Daten bleiben erhalten? JA ☐ / NEIN ☐
+
+
+🌙 SCHRITT 11: DARK MODE TEST
+═══════════════════════════════════════════════════════════════
+1. Gehe zu Einstellungen
+2. Wähle "Dunkel" als Theme
+
+☐ Hintergrund wird dunkel
+☐ Text bleibt lesbar (hell auf dunkel)
+☐ Buttons bleiben erkennbar
+☐ Kontrast ist ausreichend
+☐ Icons bleiben sichtbar
+
+📝 STATUS: Dark Mode funktioniert? JA ☐ / NEIN ☐
+
+
+📴 SCHRITT 12: OFFLINE TEST (Optional)
+═══════════════════════════════════════════════════════════════
+1. Öffne App (mindestens einmal online)
+2. Warte 30 Sekunden (Service Worker Installation)
+3. F12 → Network Tab → "Offline" aktivieren
+4. Seite neu laden (F5)
+
+☐ App lädt auch offline
+☐ Alle Funktionen arbeiten
+☐ Daten sind verfügbar
+☐ Nur Chart.js könnte fehlen (ist OK)
+
+📝 STATUS: Offline-fähig? JA ☐ / NEIN ☐
+
+
+🎯 SCHRITT 13: EDGE CASES TEST
+═══════════════════════════════════════════════════════════════
+☐ Was passiert bei 0 Aktivitäten? → Empty State OK
+☐ Sehr langer Habit-Name? → Wird umgebrochen
+☐ Viele Aktivitäten (10+)? → Scrolling funktioniert
+☐ Modal mit ESC schließbar?
+☐ Modal mit Klick außerhalb schließbar?
+☐ Datum-Wechsel um Mitternacht? (schwer zu testen)
+
+📝 STATUS: ___/6 Edge Cases getestet
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                    📊 GESAMT-ERGEBNIS                        ║
+╚══════════════════════════════════════════════════════════════╝
+
+Dateistruktur:    ___/9   ☐ OK  ☐ Probleme
+Console:          ___/4   ☐ OK  ☐ Probleme
+Design:           ___/6   ☐ OK  ☐ Probleme
+Mobile:           ___/5   ☐ OK  ☐ Probleme
+Aktivitäten:      ___/8   ☐ OK  ☐ Probleme
+Tracking:         ___/11  ☐ OK  ☐ Probleme
+Kalender:         ___/8   ☐ OK  ☐ Probleme
+Statistik:        ___/8   ☐ OK  ☐ Probleme
+Einstellungen:    ___/10  ☐ OK  ☐ Probleme
+Datenpersistenz:  ___/5   ☐ OK  ☐ Probleme
+Dark Mode:        ___/5   ☐ OK  ☐ Probleme
+Offline:          ___/4   ☐ OK  ☐ Probleme (optional)
+Edge Cases:       ___/6   ☐ OK  ☐ Probleme
+
+═══════════════════════════════════════════════════════════════
+GESAMT: ___/89 Tests bestanden
+
+Bewertung:
+85-89: ⭐⭐⭐⭐⭐ Exzellent!
+75-84: ⭐⭐⭐⭐☆ Sehr gut
+65-74: ⭐⭐⭐☆☆ Gut
+< 65:  ⚠️  Nachbesserung nötig
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                    📝 NOTIZEN & PROBLEME                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+Gefundene Probleme:
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│                                                             │
+│                                                             │
+│                                                             │
+│                                                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+Positive Überraschungen:
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│                                                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+🎯 Empfehlung:
+
+☐ READY TO USE - App kann sofort genutzt werden!
+☐ MINOR FIXES - Kleine Anpassungen nötig
+☐ MAJOR ISSUES - Größere Probleme gefunden
+
+Getestet am: _______________
+Getestet von: _______________
+Browser: _______________
+Gerät: _______________
+
+═══════════════════════════════════════════════════════════════
+
+💡 TIPP: Drucke diese Checkliste aus oder nutze sie digital
+         und hake jeden Punkt beim Testen ab!

@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Capacitor
+ios/
+android/
+
+# OS
+.DS_Store
